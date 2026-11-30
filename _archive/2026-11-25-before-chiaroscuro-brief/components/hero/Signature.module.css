@@ -1,0 +1,77 @@
+.signature {
+  display: block;
+  color: var(--russet);
+}
+
+.signature :global(svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  /* Filled shapes are revealed by a sweep in the writing direction */
+  animation: ink-sweep 1100ms var(--ease-lamp) 1600ms both;
+}
+
+.signature[data-direction='rtl'] :global(svg) {
+  animation-name: ink-sweep-rtl;
+}
+
+/* Whatever colours the file uses, the signature is set in russet */
+.signature :global([fill]:not([fill='none'])) {
+  fill: currentColor;
+}
+
+.signature :global([stroke]:not([stroke='none'])) {
+  stroke: currentColor;
+}
+
+/* Strokes are drawn like wet ink, one after another */
+.signature :global([pathLength]) {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  animation: ink-draw 1100ms var(--ease-lamp) 1600ms both;
+}
+
+.signature :global([pathLength]:nth-child(2)) {
+  animation-delay: 1700ms;
+}
+
+.signature :global([pathLength]:nth-child(3)) {
+  animation-delay: 1800ms;
+}
+
+.signature :global([pathLength]:nth-child(n + 4)) {
+  animation-delay: 1900ms;
+}
+
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes ink-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ink-sweep-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Repeat visit in the same session: the hero fades in as one */
+:root[data-intro='short'] .signature :global(svg),
+:root[data-intro='short'] .signature :global([pathLength]) {
+  animation: none;
+}

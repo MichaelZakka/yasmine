@@ -1,0 +1,63 @@
+.ambient {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--dur-lamp) var(--ease-lamp);
+}
+
+/* Pages with their own light keep the room dark */
+.ambient[data-dark='true'] {
+  opacity: 0;
+}
+
+/* Layers listed top-most first. The box overhangs the viewport so the
+   scroll drift never exposes an edge. */
+.pool {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(
+      ellipse 50% 44% at 22% 10%,
+      color-mix(in oklab, var(--russet) 20%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 75% 62% at 16% 2%,
+      color-mix(in oklab, var(--burgundy) 38%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 115% 85% at 4% -8%,
+      color-mix(in oklab, var(--oxblood) 50%, transparent) 0%,
+      transparent 78%
+    );
+  will-change: transform;
+}
+
+.wander {
+  display: none;
+  position: absolute;
+  inset-block-start: 22vh;
+  inset-inline-start: 0;
+  inline-size: 72vmin;
+  block-size: 72vmin;
+  margin-inline-start: -36vmin;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--russet) 13%, transparent),
+    transparent 68%
+  );
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .wander {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wander {
+    display: none;
+  }
+}

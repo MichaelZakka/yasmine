@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="1500" viewBox="0 0 1050 1500">
+  <defs>
+    <radialGradient id="light" cx="42%" cy="18%" r="85%">
+      <stop offset="0" stop-color="#4a3326"/>
+      <stop offset="0.5" stop-color="#241812"/>
+      <stop offset="1" stop-color="#110b09"/>
+    </radialGradient>
+  </defs>
+  <rect width="1050" height="1500" fill="url(#light)"/>
+  <text x="525" y="750" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" letter-spacing="1.6" fill="#9a8f86">Placeholder image</text>
+  <text x="525" y="803" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="38" fill="#e9e1d8">Painting 10</text>
+</svg>

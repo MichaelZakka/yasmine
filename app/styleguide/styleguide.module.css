@@ -1,0 +1,62 @@
+.page {
+  padding-block: calc(var(--header-h) + var(--space-xl)) var(--space-2xl);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-m);
+  margin-block-start: var(--space-2xl);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-m);
+}
+
+.swatch {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.chip {
+  block-size: 5rem;
+  margin-block-end: var(--space-2xs);
+  background: var(--chip);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.scale {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.step {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-block-end: var(--space-m);
+  border-block-end: 1px solid var(--hairline-faint);
+}
+
+.lightDemo {
+  display: grid;
+  place-items: center;
+  block-size: 24rem;
+  overflow: clip;
+}
+
+.demoSpot {
+  --spot-w: 60rem;
+  --spot-h: 40rem;
+}
+
+.demoTitle {
+  font-size: var(--text-title);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+}

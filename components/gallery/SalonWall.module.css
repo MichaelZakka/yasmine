@@ -1,0 +1,262 @@
+/*
+ * The grid is measured in fractions of the wall's width (cqi), so each
+ * layout computed in lib/salon.ts scales with the screen. The container
+ * widths below must match SALON_LAYOUTS there.
+ */
+.wall {
+  position: relative;
+  container: salon / inline-size;
+}
+
+/* ── The thread: red running stitch, behind the works ───────────────────── */
+.thread {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-vignette);
+  display: none;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.thread path {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 7 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.thread[data-layout='0'] {
+  display: block;
+}
+
+@container salon (min-width: 400px) {
+  .thread[data-layout='0'] {
+    display: none;
+  }
+
+  .thread[data-layout='1'] {
+    display: block;
+  }
+}
+
+@container salon (min-width: 600px) {
+  .thread[data-layout='1'] {
+    display: none;
+  }
+
+  .thread[data-layout='2'] {
+    display: block;
+  }
+}
+
+@container salon (min-width: 860px) {
+  .thread[data-layout='2'] {
+    display: none;
+  }
+
+  .thread[data-layout='3'] {
+    display: block;
+  }
+}
+
+@container salon (min-width: 1200px) {
+  .thread[data-layout='3'] {
+    display: none;
+  }
+
+  .thread[data-layout='4'] {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .thread {
+    display: none !important;
+  }
+}
+
+.grid {
+  --cols: var(--cols0);
+  --gap: var(--gap0);
+  --rpc: var(--rpc0);
+  /* One column's width, in fractions of the wall */
+  --module: calc(100cqi / (var(--cols) + (var(--cols) - 1) * var(--gap)));
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: calc(var(--module) / var(--rpc));
+  column-gap: calc(var(--module) * var(--gap));
+  row-gap: 0;
+}
+
+.item {
+  --x: var(--x0);
+  --y: var(--y0);
+  --w: var(--w0);
+  --h: var(--h0);
+
+  grid-column: var(--x) / span var(--w);
+  grid-row: var(--y) / span var(--h);
+  align-self: start;
+  min-inline-size: 0;
+}
+
+@container salon (min-width: 400px) {
+  .grid {
+    --cols: var(--cols1);
+    --gap: var(--gap1);
+    --rpc: var(--rpc1);
+  }
+
+  .item {
+    --x: var(--x1);
+    --y: var(--y1);
+    --w: var(--w1);
+    --h: var(--h1);
+  }
+}
+
+@container salon (min-width: 600px) {
+  .grid {
+    --cols: var(--cols2);
+    --gap: var(--gap2);
+    --rpc: var(--rpc2);
+  }
+
+  .item {
+    --x: var(--x2);
+    --y: var(--y2);
+    --w: var(--w2);
+    --h: var(--h2);
+  }
+}
+
+@container salon (min-width: 860px) {
+  .grid {
+    --cols: var(--cols3);
+    --gap: var(--gap3);
+    --rpc: var(--rpc3);
+  }
+
+  .item {
+    --x: var(--x3);
+    --y: var(--y3);
+    --w: var(--w3);
+    --h: var(--h3);
+  }
+}
+
+@container salon (min-width: 1200px) {
+  .grid {
+    --cols: var(--cols4);
+    --gap: var(--gap4);
+    --rpc: var(--rpc4);
+  }
+
+  .item {
+    --x: var(--x4);
+    --y: var(--y4);
+    --w: var(--w4);
+    --h: var(--h4);
+  }
+}
+
+/* ── A work on the wall ─────────────────────────────────────────────────── */
+.work {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* A self portrait's own light, centred on its top edge */
+.portraitLight {
+  --spot-w: 230%;
+  --spot-h: 150%;
+}
+
+/* A self portrait floats free of its cell, so its label sits under it, centred */
+.work[data-portrait] .caption {
+  margin-block-start: -2.2em;
+  text-align: center;
+}
+
+/* The museum label: the title alone. Space for two lines is reserved in
+   lib/salon.ts (TITLE), so keep these values in step with it. */
+.caption {
+  position: relative;
+  margin-block-start: 0.6em;
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+}
+
+/* A faint lamp glow behind the title when it comes into the light */
+.caption::before {
+  content: '';
+  position: absolute;
+  inset: -1.1em -1.6em;
+  z-index: var(--z-vignette);
+  background: var(--light-glow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-title) var(--ease-light);
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* At rest the title is muted; the lamp's gradient waits underneath and
+   shows through as the flat colour fades out */
+.title {
+  font-weight: var(--weight-regular);
+  color: var(--muted);
+  background-image: var(--lit-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color var(--dur-title) var(--ease-light);
+}
+
+.work:hover .title,
+.work:focus-visible .title {
+  color: transparent;
+}
+
+.work:hover .caption::before,
+.work:focus-visible .caption::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .caption::before {
+    transition-duration: var(--dur-reduced);
+  }
+}
+
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .work:hover .title,
+  .work:focus-visible .title {
+    color: var(--text);
+  }
+}
+
+@media (forced-colors: active) {
+  .title {
+    background: none;
+  }
+
+  .caption::before {
+    display: none;
+  }
+}

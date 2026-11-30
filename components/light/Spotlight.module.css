@@ -1,0 +1,92 @@
+/*
+ * The lamp sits directly above, so every pool is centred on the top edge of
+ * what it lights. It is deliberately not a stacking context: the pool drops
+ * to the "light" layer behind the content and below the vignette, so the
+ * corners of the room still fall away to black.
+ */
+.spotlight {
+  position: relative;
+}
+
+.pool {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  z-index: var(--z-light);
+  inline-size: var(--spot-w, 220%);
+  block-size: var(--spot-h, 180%);
+  translate: -50% -50%;
+  background: var(--light-spot);
+  /* How strong this lamp is: 1 = full; lower for a darker room */
+  opacity: var(--spot-strength, var(--light-strength));
+  pointer-events: none;
+}
+
+/* ── 'view': comes up once, as it scrolls into view ──────────────────────
+   Hidden only when JavaScript is running to bring it back. */
+.spotlight[data-light='view'] .pool {
+  transition: opacity var(--dur-reveal) var(--ease-light);
+}
+
+.spotlight[data-light='view'] .subject {
+  transition: filter var(--dur-reveal) var(--ease-light);
+}
+
+:root[data-js] .spotlight[data-light='view']:not([data-revealed]) .pool {
+  opacity: 0;
+}
+
+:root[data-js] .spotlight[data-light='view']:not([data-revealed]) .subject {
+  filter: brightness(var(--unlit));
+}
+
+/* ── 'load': the lamp warms on arrival, then the subject comes up ──────── */
+.spotlight[data-light='load'] .pool {
+  animation: lamp-warm var(--dur-lamp) var(--ease-light) both;
+}
+
+.spotlight[data-light='load'] .subject {
+  animation: come-up var(--dur-reveal) var(--ease-light) 300ms both;
+}
+
+@keyframes lamp-warm {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes come-up {
+  from {
+    filter: brightness(var(--unlit));
+  }
+}
+
+/* Reduced motion: a plain, short fade instead of the light coming up */
+@media (prefers-reduced-motion: reduce) {
+  .spotlight[data-light='view'] .pool,
+  .spotlight[data-light='view'] .subject {
+    transition: opacity var(--dur-reduced) ease-out;
+  }
+
+  :root[data-js] .spotlight[data-light='view']:not([data-revealed]) .subject {
+    filter: none;
+    opacity: 0;
+  }
+
+  .spotlight[data-light='load'] .pool,
+  .spotlight[data-light='load'] .subject {
+    animation-name: plain-fade;
+  }
+}
+
+@keyframes plain-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .pool {
+    display: none;
+  }
+}

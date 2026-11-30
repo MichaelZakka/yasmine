@@ -1,0 +1,20 @@
+.skip {
+  position: fixed;
+  inset-block-start: var(--space-xs);
+  inset-inline-start: var(--space-xs);
+  z-index: var(--z-skip);
+  padding: 0.8rem 1.1rem;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-decoration: none;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  transform: translateY(calc(-100% - 2rem));
+}
+
+.skip:focus,
+.skip:focus-visible {
+  transform: none;
+  color: var(--text);
+}

@@ -1,0 +1,92 @@
+/* Quiet controls: sentence case, small, no fills. Only light moves, so
+   nothing shifts on hover; borders and colours change. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-block-size: 2.75rem;
+  padding: 0.7rem 1.25rem;
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: var(--radius-s);
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    color var(--dur-quick) ease-out,
+    border-color var(--dur-quick) ease-out;
+}
+
+.button:hover {
+  color: var(--text);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.lg {
+  min-block-size: 3rem;
+  padding: 0.85rem 1.5rem;
+  font-size: var(--text-caption);
+}
+
+.label {
+  position: relative;
+}
+
+.icon {
+  flex: none;
+}
+
+/* ── Primary: a clear frame ─────────────────────────────────────────────── */
+.primary {
+  border: 1px solid var(--hairline-strong);
+}
+
+.primary:is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
+  border-color: var(--text);
+}
+
+/* ── Ghost: a faint frame, muted text ──────────────────────────────────── */
+.ghost {
+  border: 1px solid var(--hairline);
+  color: var(--muted);
+}
+
+.ghost:hover,
+.ghost:focus-visible {
+  border-color: var(--hairline-strong);
+  color: var(--text);
+}
+
+/* ── Text: a link with a rust-lit underline ───────────────────────────── */
+.text {
+  padding-inline: 0;
+  border-radius: 0;
+  color: var(--rust-lit);
+}
+
+.text .label {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--rust-lit) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.text:hover .label,
+.text:focus-visible .label {
+  text-decoration-color: currentColor;
+}
+
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid ButtonText;
+  }
+}

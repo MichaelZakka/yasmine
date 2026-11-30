@@ -1,0 +1,19 @@
+/* ── Selected works: the salon wall ─────────────────────────────────────── */
+.works {
+  position: relative;
+  padding-block: var(--space-2xl);
+}
+
+/* The background tone: a faint oxblood wash behind the wall, no light */
+.works::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10%;
+  z-index: var(--z-wash);
+  background: var(--light-wash);
+  pointer-events: none;
+}
+
+.worksTitle {
+  margin-block-end: var(--space-xl);
+}

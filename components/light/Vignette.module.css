@@ -1,0 +1,13 @@
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vignette);
+  background: var(--vignette);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .vignette {
+    display: none;
+  }
+}

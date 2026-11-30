@@ -1,0 +1,27 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Open: a solid dot · limited: a dimmer dot · closed: an outline */
+.ember {
+  flex: none;
+  inline-size: 0.35rem;
+  block-size: 0.35rem;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.badge[data-status='limited'] .ember {
+  background: var(--muted);
+}
+
+.badge[data-status='closed'] .ember {
+  background: transparent;
+  border: 1px solid var(--muted);
+}

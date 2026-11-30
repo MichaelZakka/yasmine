@@ -1,0 +1,48 @@
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+}
+
+/* Desktop: the cover takes seven columns, the text the remaining five */
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+  }
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-s);
+}
+
+.title {
+  max-inline-size: 16ch;
+}
+
+.summary {
+  max-inline-size: var(--measure);
+  color: var(--parchment);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-s) var(--space-m);
+  inline-size: 100%;
+  margin-block: var(--space-xs);
+  padding-block-start: var(--space-s);
+  border-block-start: 1px solid var(--hairline-faint);
+}
+
+.facts dd {
+  margin-block-start: 0.15rem;
+  font-size: var(--text-small);
+  color: var(--parchment);
+}

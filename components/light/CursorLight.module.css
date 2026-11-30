@@ -1,0 +1,24 @@
+/* With the other lights: behind the content, below the vignette */
+.light {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-light);
+  inline-size: var(--cursor-light-size);
+  block-size: var(--cursor-light-size);
+  translate: calc(var(--cursor-x, -100vw) - 50%) calc(var(--cursor-y, -100vh) - 50%);
+  background: var(--cursor-light);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-ui) ease-out;
+}
+
+.light[data-on='true'] {
+  opacity: var(--cursor-light-strength);
+}
+
+@media (forced-colors: active), (prefers-reduced-motion: reduce) {
+  .light {
+    display: none;
+  }
+}

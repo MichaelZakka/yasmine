@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+  <rect width="1500" height="1000" fill="#1f1716"/>
+  <rect x="150" y="100" width="690" height="560" fill="#3a2522"/>
+  <rect x="930" y="100" width="420.00000000000006" height="260" fill="#a0461f" fill-opacity="0.75"/>
+  <rect x="930" y="420" width="420.00000000000006" height="240" fill="#4a0f17"/>
+  <text x="750" y="800" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="39" letter-spacing="2.3" fill="#9a8f86">Placeholder image</text>
+  <text x="750" y="876" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="54" fill="#e9e1d8">Digital work 5</text>
+</svg>

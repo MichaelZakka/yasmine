@@ -1,0 +1,344 @@
+/*
+ * The first screen, on a 12-column grid (see the sketch in Hero.tsx):
+ *   Row 1  name │ tagline ······················ navigation
+ *   Row 2  the empty room
+ *   Row 3  year pill, the Arabic word and its kashida; the large word and
+ *          the signature
+ *
+ * Arrival: the lamp warms over the words and they come up out of the dark
+ * (Spotlight, 'load'); then the top bar appears. Nothing moves; only light.
+ *
+ * Sizes use viewport units rather than container units: a size container
+ * would become its own stacking context and lift the lamp's light above the
+ * vignette.
+ */
+
+.hero {
+  /* The large word: follows the type scale, capped by the height (so the
+     room stays open on short screens) and by the width (so it always fits) */
+  --word-size: min(
+    var(--text-display),
+    17svh,
+    calc((100vw - 2 * var(--edge)) / var(--word-em, 5.75))
+  );
+
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: var(--edge);
+  block-size: max(100svh, 34rem);
+  padding: var(--edge);
+}
+
+/* ── Row 1: the top bar ──────────────────────────────────────────────────── */
+.topBar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  animation: bar-in var(--dur-reveal) var(--ease-light) 700ms both;
+}
+
+.identity {
+  grid-column: 1 / 7;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Name, tagline and links are trimmed to their cap height, so their tops
+   line up exactly along the top margin */
+.name {
+  font-size: var(--text-identity);
+  font-weight: var(--weight-regular);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--text);
+  text-box: trim-start cap alphabetic;
+}
+
+/* A hairline as tall as the name */
+.divider {
+  flex: none;
+  inline-size: 1px;
+  margin-inline: clamp(10px, 1.2vw, 18px);
+  background: var(--hairline-strong);
+}
+
+.tagline {
+  font-size: var(--text-identity);
+  line-height: 1.15;
+  color: var(--text);
+  text-box: trim-start cap alphabetic;
+}
+
+.tagline > span {
+  display: block;
+}
+
+.nav {
+  grid-column: 7 / -1;
+}
+
+/* Equal cells across columns 7–12, each link at the start of its cell */
+.navList {
+  display: grid;
+  grid-template-columns: repeat(var(--nav-count, 5), minmax(0, 1fr));
+  column-gap: var(--edge);
+}
+
+/* Flex items carry no line-box strut, so each link's cap line sits exactly
+   at the top of its cell */
+.navList > li {
+  display: flex;
+}
+
+.navLink {
+  position: relative;
+  display: inline-block;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.2;
+  text-box: trim-start cap alphabetic;
+  text-decoration: none;
+  color: var(--text);
+}
+
+/* The one line of colour: under the hovered link */
+.navLink::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.4em;
+  block-size: 1px;
+  background: var(--rust-lit);
+  opacity: 0;
+  transition: opacity var(--dur-quick) ease-out;
+}
+
+.navLink:hover::after,
+.navLink:focus-visible::after {
+  opacity: 1;
+}
+
+.menuButton {
+  display: none;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  margin-block-start: -0.85rem;
+  margin-inline-end: -0.5rem;
+  padding-inline: 0.5rem;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text);
+}
+
+/* ── Row 3: the words, under the lamp ───────────────────────────────────── */
+.lamp {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  /* Anchored at the top centre of the words: the light falls on them and
+     spreads up into the empty room */
+  --spot-w: max(118vw, 60rem);
+  --spot-h: max(150svh, 44rem);
+}
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    'year year arabic arabic arabic arabic arabic arabic arabic arabic arabic arabic'
+    'word word word word word word word word word word sig sig';
+  column-gap: var(--edge);
+  row-gap: calc(var(--word-size) * 0.22);
+  align-items: end;
+}
+
+/* The year, in an outlined pill: flat, in shadow */
+.year {
+  grid-area: year;
+  align-self: start;
+  justify-self: start;
+  margin-block-start: calc(var(--word-size) * 0.04);
+  padding: 0.45em 1.2em;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.875rem, 0.45rem + 1.25vw, 1.625rem);
+  font-weight: var(--weight-light);
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* The large word: in MadInk, in capitals, flat white, sitting on the
+   bottom margin */
+.word {
+  grid-area: word;
+  justify-self: start;
+  font-family: var(--font-ink);
+  color: var(--text);
+  font-size: var(--word-size);
+  font-weight: var(--weight-regular);
+  /* MadInk's capitals stand taller than a grotesk's: a little more room */
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-box: trim-end alphabetic;
+}
+
+/* The Arabic word: packed from the right (its start), so the kashida can
+   reach its full length toward the left */
+.arabicArea {
+  grid-area: arabic;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.arabic {
+  --ar-scale: 0.97;
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  font-family: var(--font-arabic);
+  font-size: calc(var(--word-size) * var(--ar-scale));
+  line-height: 1;
+  color: var(--text);
+}
+
+.arInk {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* At exactly the weight and height of Amiri's own joining stroke (the
+   tatweel: 0.094em thick, resting just on the baseline; measured), and
+   tucked a hair into the letters at both ends, so the joins are seamless.
+   Keep in step with STROKE_TOP and STROKE_HEIGHT in ArabicWord.tsx. */
+.kashida {
+  flex: 0 1 var(--kashida-length, 46vw);
+  min-inline-size: 8vw;
+  block-size: 0.094em;
+  margin-inline: -0.012em;
+  translate: 0 0.004em;
+}
+
+.kashida svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+
+/* The artist's own Thuluth (SVG), in the same white */
+.arabicSvg {
+  display: flex;
+  color: var(--text);
+  justify-content: flex-start;
+  block-size: calc(var(--word-size) * 1.05);
+}
+
+.arabicSvg :global(svg) {
+  block-size: 100%;
+  inline-size: auto;
+  overflow: visible;
+}
+
+.arabicSvg :global(:is(path, polygon, polyline, circle, ellipse, rect, line)) {
+  fill: currentColor;
+}
+
+/* The signature, bottom right: flat, in shadow */
+.signature {
+  grid-area: sig;
+  justify-self: end;
+  align-self: end;
+  font-family: var(--font-arabic);
+  font-size: calc(var(--word-size) * 0.55);
+  line-height: 0.8;
+  color: var(--text);
+}
+
+.signatureSvg {
+  inline-size: calc(var(--word-size) * 0.5);
+}
+
+.signatureSvg :global(svg) {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.signatureSvg :global(:is(path, polygon, polyline, circle, ellipse, rect, line)) {
+  fill: currentColor;
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topBar {
+    animation-name: bar-in;
+  }
+}
+
+/* ── Tablet: same composition, tighter navigation ────────────────────────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .navList {
+    column-gap: calc(var(--edge) * 0.6);
+  }
+}
+
+/* ── Phone: name and Menu; the words stack ───────────────────────────────── */
+@media (max-width: 767px) {
+  /* The large word spans the full width */
+  .hero {
+    --word-size: min(17svh, calc((100vw - 2 * var(--edge)) / var(--word-em, 5.75)));
+  }
+
+  .identity {
+    grid-column: 1 / 10;
+    flex-direction: column;
+    gap: 0.7em;
+  }
+
+  .divider,
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    grid-column: 10 / -1;
+    justify-self: end;
+  }
+
+  /* The large word fills the width, so the signature signs below it */
+  .words {
+    grid-template-areas:
+      'year year year year year year . . . . . .'
+      'arabic arabic arabic arabic arabic arabic arabic arabic arabic arabic arabic arabic'
+      'word word word word word word word word word word word word'
+      '. . . . . . . . . sig sig sig';
+  }
+
+  .signature {
+    font-size: calc(var(--word-size) * 0.45);
+  }
+
+  .year {
+    align-self: end;
+    margin-block-start: 0;
+  }
+
+  .arabic {
+    --ar-scale: 0.62;
+  }
+
+  .kashida {
+    flex-basis: 80vw;
+  }
+}

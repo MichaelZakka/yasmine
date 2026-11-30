@@ -1,0 +1,6 @@
+.sweep {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sweep);
+  pointer-events: none;
+}

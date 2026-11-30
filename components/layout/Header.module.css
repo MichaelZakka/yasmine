@@ -1,0 +1,124 @@
+/* Flat and in shadow: the header is a raised surface only once the page
+   scrolls. It sits above the vignette, so the links are never dimmed. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  transition:
+    transform var(--dur-ui) var(--ease-light),
+    background-color var(--dur-ui) ease-out,
+    box-shadow var(--dur-ui) ease-out;
+}
+
+.header[data-scrolled='true'] {
+  background-color: var(--surface);
+  box-shadow: 0 1px 0 var(--hairline-faint);
+}
+
+/* Slips away while scrolling down; keyboard focus always brings it back */
+.header[data-hidden='true']:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Home: the hero's own top bar is showing, so the header steps aside */
+.header[data-suppressed='true'] {
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--dur-ui) var(--ease-light),
+    visibility 0s linear var(--dur-ui);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header[data-hidden='true']:not(:focus-within) {
+    transform: none;
+  }
+
+  .header[data-suppressed='true'] {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-block-size: var(--header-h);
+  padding-inline: var(--edge);
+}
+
+/* The wordmark: the name, lit */
+.name {
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.nav {
+  display: none;
+}
+
+.menuButton {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  margin-inline-end: -0.5rem;
+  padding-inline: 0.5rem;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text);
+}
+
+@media (min-width: 48rem) {
+  .nav {
+    display: block;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+.navList {
+  display: flex;
+  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+}
+
+.navLink {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.45em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color var(--dur-quick) ease-out;
+}
+
+/* The one line of colour in the header: under the hovered link and the
+   current page */
+.navLink::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.2em;
+  block-size: 1px;
+  background: var(--rust-lit);
+  opacity: 0;
+  transition: opacity var(--dur-quick) ease-out;
+}
+
+.navLink:hover,
+.navLink[aria-current='page'] {
+  color: var(--text);
+}
+
+.navLink:hover::after,
+.navLink:focus-visible::after,
+.navLink[aria-current='page']::after {
+  opacity: 1;
+}

@@ -1,0 +1,52 @@
+.art {
+  position: relative;
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* A thin frame drawn just outside the work, so it never covers the image
+   or changes its size */
+.hairline {
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+/* Self portraits: no frame, the edges melt into the dark */
+.melt {
+  -webkit-mask-image: var(--melt);
+  mask-image: var(--melt);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* In the dark until the cursor (or keyboard focus) reaches its link */
+@media (hover: hover) and (pointer: fine) {
+  .dim .image {
+    filter: brightness(var(--at-rest));
+    transition: filter var(--dur-hover-light) var(--ease-light);
+  }
+
+  :where(a:hover, a:focus-visible) .dim .image {
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dim .image {
+    transition-duration: var(--dur-reduced);
+  }
+}
+
+/* The image file has not been added yet */
+.missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: var(--space-s);
+  text-align: center;
+  box-shadow: 0 0 0 1px var(--hairline);
+  overflow-wrap: anywhere;
+}

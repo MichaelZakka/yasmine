@@ -1,0 +1,96 @@
+/*
+ * A gallery wall. Desktop:
+ *   ┌──────────┐
+ *   │ ┌──────┐ │    English wall text   │   النص العربي
+ *   │ │image │ │                        │
+ *   │ └──────┘ │    READ MY STORY →
+ *   └──────────┘
+ *   Title, year
+ *   Medium
+ * Phone: image, label, English, then Arabic.
+ */
+
+.intro {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-3xl) var(--space-2xl);
+}
+
+@media (min-width: 64rem) {
+  .intro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+}
+
+/* ── The framed image: a thin frame around a narrow mat ─────────────────── */
+.artwork {
+  inline-size: min(100%, 28rem);
+}
+
+.frame {
+  padding: clamp(0.75rem, 1.6vw, 1.5rem);
+  border: 1px solid var(--hairline);
+  background-color: color-mix(in oklab, var(--parchment) 4%, var(--umber-black));
+}
+
+/* The museum label, set a little apart from the wall */
+.label {
+  display: grid;
+  gap: 0.1rem;
+  margin-block-start: var(--space-s);
+  padding-inline-start: var(--space-xs);
+  border-inline-start: 1px solid var(--hairline);
+}
+
+.labelTitle {
+  font-size: var(--text-small);
+  color: var(--lead-white);
+}
+
+/* ── The wall text, in two languages ────────────────────────────────────── */
+.wall {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-l);
+}
+
+.texts {
+  display: grid;
+  gap: var(--space-l);
+  inline-size: 100%;
+}
+
+/* Tablet and up: the two languages side by side, a hairline between them */
+@media (min-width: 40rem) {
+  .texts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .english {
+    padding-inline-end: var(--space-l);
+  }
+
+  /* Physical sides: inside dir="rtl", "start" would be the right edge */
+  .arabic {
+    padding-left: var(--space-l);
+    border-left: 1px solid var(--hairline-faint);
+  }
+}
+
+.english {
+  font-size: var(--text-lead);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--lead-white);
+}
+
+/* Naskh reads smaller than Latin at the same size, and needs more leading */
+.arabic {
+  font-size: calc(var(--text-lead) * 1.18);
+  line-height: 1.9;
+  color: var(--lead-white);
+  text-align: start;
+}

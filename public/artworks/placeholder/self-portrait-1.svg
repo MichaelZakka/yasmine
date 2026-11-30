@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <radialGradient id="ground" cx="50%" cy="20%" r="85%">
+      <stop offset="0" stop-color="#3a2219"/>
+      <stop offset="0.45" stop-color="#1d0f0c"/>
+      <stop offset="1" stop-color="#0b0706"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="50%" cy="6%" r="100%">
+      <stop offset="0" stop-color="#e2bb93"/>
+      <stop offset="0.3" stop-color="#ad6d45"/>
+      <stop offset="0.7" stop-color="#4f2217"/>
+      <stop offset="1" stop-color="#1a0b08"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="50%" cy="35%" r="55%">
+      <stop offset="0" stop-color="#1a0d09"/>
+      <stop offset="0.75" stop-color="#160b08" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#160b08" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a141d"/>
+      <stop offset="1" stop-color="#120708"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a120c"/>
+      <stop offset="1" stop-color="#6a3422"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#ground)"/>
+  <path d="M120 1500 C 180 1170, 396 1065, 600 1050 C 804 1065, 1020 1170, 1080 1500 Z" fill="url(#cloth)"/>
+  <path d="M514.3199999999999 749.2080000000001 L 685.6800000000001 749.2080000000001 L 712.2 1080 Q 600 1125 487.79999999999995 1080 Z" fill="url(#neck)"/>
+  <ellipse cx="600" cy="521.7072" rx="326.4000000000001" ry="402.28800000000007" fill="url(#hair)"/>
+  <ellipse cx="600" cy="555" rx="204.00000000000003" ry="277.44000000000005" fill="url(#skin)"/>
+  <text x="600" y="1200" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="31" letter-spacing="1.9" fill="#9a8f86">Placeholder image</text>
+  <text x="600" y="1260" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="43" fill="#e9e1d8">Self portrait 1</text>
+</svg>

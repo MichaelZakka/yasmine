@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  /* At the top of a page: CSS only, from the very first paint */
+  .reveal[data-trigger='load'] {
+    animation: text-fade var(--dur-reveal) var(--ease-lamp) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Further down: when the text scrolls into view */
+  :root[data-js] .reveal[data-trigger='view'] {
+    transition: opacity var(--dur-reveal) var(--ease-lamp) var(--reveal-delay, 0ms);
+  }
+
+  :root[data-js] .reveal[data-trigger='view']:not([data-revealed]) {
+    opacity: 0;
+  }
+}
+
+@keyframes text-fade {
+  from {
+    opacity: 0;
+  }
+}

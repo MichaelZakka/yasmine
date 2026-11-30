@@ -1,0 +1,72 @@
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-l);
+  margin-block-start: var(--space-xl);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: var(--space-2xl);
+  }
+}
+
+.imageLink {
+  display: block;
+  justify-self: start;
+  inline-size: min(100%, 44rem);
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-s);
+  max-inline-size: 32rem;
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-title);
+  letter-spacing: 0;
+}
+
+.description {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+/* The work's details, as on a museum label */
+.facts {
+  display: grid;
+  inline-size: 100%;
+  margin-block: var(--space-xs);
+  border-block-start: 1px solid var(--hairline);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-s);
+  padding-block: var(--space-2xs);
+  border-block-end: 1px solid var(--hairline-faint);
+  font-size: var(--text-caption);
+}
+
+.fact dt {
+  color: var(--muted);
+}
+
+.fact dd {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.more {
+  font-size: var(--text-body);
+  text-underline-offset: 0.3em;
+}

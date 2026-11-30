@@ -1,0 +1,38 @@
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-atmosphere);
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--umber-black);
+}
+
+.vignette,
+.grain {
+  position: absolute;
+  inset: 0;
+}
+
+/* Edges sink into shadow, deepest at the bottom-right: away from the light */
+.vignette {
+  background: radial-gradient(
+    ellipse 135% 115% at 28% 18%,
+    transparent 48%,
+    rgb(var(--shadow-rgb) / 0.42) 82%,
+    rgb(var(--shadow-rgb) / 0.78) 100%
+  );
+}
+
+/* Static canvas grain: an SVG turbulence tile rendered once and repeated.
+   It also dithers the gradients above so they never band. */
+.grain {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+@media (forced-colors: active) {
+  .atmosphere {
+    display: none;
+  }
+}

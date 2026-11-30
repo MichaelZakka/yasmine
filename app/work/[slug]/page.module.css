@@ -1,0 +1,17 @@
+.page {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3xs);
+  padding-block: calc(var(--header-h) + var(--space-2xl)) var(--space-xl);
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-title);
+  letter-spacing: 0;
+}
+
+.page > aside {
+  margin-block-start: var(--space-l);
+}

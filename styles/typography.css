@@ -1,0 +1,112 @@
+/*
+ * Typography
+ * One family, Host Grotesk, in two weights: Light (300) and Regular (400).
+ * Sentence case everywhere: no capitals for labels, no italics, ever.
+ * Small and quiet: the light does the emphasising, not the type.
+ */
+
+@layer typography {
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-grotesk);
+    font-size: var(--text-heading);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-heading);
+    text-wrap: balance;
+    font-variant-numeric: lining-nums;
+  }
+
+  :where(h3, h4, h5, h6) {
+    font-size: var(--text-title);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-title);
+    letter-spacing: 0;
+  }
+
+  :where(p) {
+    text-wrap: pretty;
+  }
+
+  /* No italics anywhere, including artwork titles and quotations */
+  :where(em, i, cite, address, dfn, var) {
+    font-style: normal;
+  }
+
+  :where(blockquote) {
+    font-size: var(--text-title);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-title);
+  }
+
+  /* ── Text roles ─────────────────────────────────────────────────────── */
+
+  /* Section headings: 22–34px, light */
+  .heading {
+    font-size: var(--text-heading);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-heading);
+    text-wrap: balance;
+  }
+
+  /* A short statement, a step above body text (the home introduction) */
+  .lead {
+    font-size: var(--text-title);
+    font-weight: var(--weight-light);
+    line-height: 1.45;
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+
+  /* Labels and navigation: small, sentence case, slightly spaced */
+  .label {
+    font-size: var(--text-label);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-label);
+    line-height: 1.5;
+    color: var(--color-caption);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* Captions: medium · size · year */
+  .caption {
+    font-size: var(--text-caption);
+    line-height: 1.5;
+    color: var(--color-caption);
+  }
+
+  .nums {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* Long-form text: about 65 characters a line */
+  .prose {
+    max-inline-size: var(--measure);
+  }
+
+  .prose > * + * {
+    margin-block-start: 1em;
+  }
+
+  .prose > :where(h2, h3, h4) {
+    margin-block-start: 1.75em;
+  }
+
+  .prose > :where(h2, h3, h4) + * {
+    margin-block-start: 0.6em;
+  }
+
+  .prose :where(ul, ol) {
+    padding-inline-start: 1.25em;
+  }
+
+  .prose :where(li + li) {
+    margin-block-start: 0.35em;
+  }
+
+  .prose :where(li)::marker {
+    color: var(--muted);
+  }
+}

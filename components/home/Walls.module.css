@@ -1,0 +1,74 @@
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.list {
+  margin-block-start: var(--space-xl);
+  border-block-start: 1px solid var(--hairline);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem;
+  grid-template-areas:
+    'name sample'
+    'text sample';
+  align-items: center;
+  column-gap: var(--space-m);
+  row-gap: var(--space-3xs);
+  padding-block: var(--space-m);
+  border-block-end: 1px solid var(--hairline);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The name: large, light, white; comes into the light on hover */
+.name {
+  grid-area: name;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--muted);
+  transition: color var(--dur-title) var(--ease-light);
+}
+
+.row:hover .name,
+.row:focus-visible .name {
+  color: var(--text);
+}
+
+.text {
+  grid-area: text;
+  display: grid;
+  gap: var(--space-3xs);
+  font-size: var(--text-caption);
+  color: var(--muted);
+}
+
+.count {
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* One of its works, small, resting in the dark (see ArtworkImage `dim`) */
+.sample {
+  grid-area: sample;
+  justify-self: end;
+  inline-size: 100%;
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) 6.5rem;
+    grid-template-areas: 'name text sample';
+    column-gap: var(--space-l);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name {
+    transition-duration: var(--dur-reduced);
+  }
+}

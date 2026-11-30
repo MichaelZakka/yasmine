@@ -1,0 +1,49 @@
+/* The light falls on the top of the letters */
+.ink {
+  background-image: var(--lit-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ink::selection {
+  color: var(--void);
+}
+
+/* Comes up from near-dark once, as it scrolls into view */
+.lit[data-light='view'] {
+  transition: filter var(--dur-reveal) var(--ease-light);
+}
+
+:root[data-js] .lit[data-light='view']:not([data-revealed]) {
+  filter: brightness(var(--unlit));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit[data-light='view'] {
+    transition: opacity var(--dur-reduced) ease-out;
+  }
+
+  :root[data-js] .lit[data-light='view']:not([data-revealed]) {
+    filter: none;
+    opacity: 0;
+  }
+}
+
+/* Browsers that cannot clip a background to text, and high-contrast modes,
+   get plain white letters */
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .ink {
+    background: none;
+    color: var(--text);
+  }
+}
+
+@media (forced-colors: active) {
+  .ink {
+    background: none;
+    color: CanvasText;
+  }
+}

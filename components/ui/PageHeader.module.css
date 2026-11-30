@@ -1,0 +1,17 @@
+.header {
+  padding-block: calc(var(--header-h) + var(--space-2xl)) var(--space-xl);
+}
+
+.intro {
+  max-inline-size: var(--measure);
+  margin-block-start: var(--space-s);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-l);
+  margin-block-start: var(--space-l);
+}

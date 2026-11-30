@@ -1,0 +1,298 @@
+/*
+ * Global foundations: a modern reset, base element styles, page transitions
+ * and a few utilities. Component styling lives in CSS Modules next to each
+ * component.
+ */
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-block-size: 100svh;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  img,
+  video {
+    block-size: auto;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, li, dd, figcaption, blockquote) {
+    overflow-wrap: break-word;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Reduced motion: every effect becomes a short, plain fade. Components
+     swap their light effects for opacity; this is the safety net. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: var(--dur-reduced) !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer base {
+  /* The room. Only <html> is painted, so the light, the washes and the
+     vignette (all behind the content) show through everything above. */
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-grotesk);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    scrollbar-color: var(--surface) var(--void);
+    scrollbar-gutter: stable;
+    scroll-padding-block-start: calc(var(--header-h) + var(--space-s));
+    hanging-punctuation: first allow-end last;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Set by the mobile menu while it is open */
+  html[data-menu-open] {
+    overflow: hidden;
+  }
+
+  body {
+    position: relative;
+    font-size: var(--text-body);
+    font-variant-numeric: lining-nums proportional-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  /* <main> clips anything that overhangs its edge (spotlight pools reach
+     wide), so the page never scrolls sideways. It is deliberately not a
+     stacking context: the light behind the content must stay below the
+     vignette, which stays below the content. */
+  main {
+    display: block;
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /* <main> receives programmatic focus from the skip link; no ring needed */
+  main:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--text);
+    color: var(--void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--rust-lit) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition:
+      color var(--dur-quick) ease-out,
+      text-decoration-color var(--dur-quick) ease-out;
+  }
+
+  a:hover {
+    color: var(--text);
+    text-decoration-color: currentColor;
+  }
+
+  hr {
+    border: 0;
+    block-size: 1px;
+    background: var(--hairline);
+  }
+
+  strong,
+  b {
+    font-weight: var(--weight-regular);
+    color: var(--text);
+  }
+
+  abbr[title] {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--muted);
+  }
+
+  /* Alt text shown while an image is unavailable stays legible */
+  img {
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  /* ── Smooth scrolling (Lenis) ─────────────────────────────────────────── */
+  html.lenis,
+  html.lenis body {
+    block-size: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  /* ── Page transitions: the light sweep ────────────────────────────────────
+     A soft band of lamp light passes from the top of the screen to the
+     bottom while the new page comes up behind it. The band is painted on the
+     transition group of an empty, fixed element (components/light/LightSweep). */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-old(.page-out) {
+    animation: var(--dur-ui) var(--ease-dim) both page-out;
+  }
+
+  ::view-transition-new(.page-in) {
+    animation: calc(var(--dur-sweep) * 0.7) var(--ease-light) calc(var(--dur-sweep) * 0.25) both
+      page-in;
+  }
+
+  ::view-transition-group(light-sweep) {
+    animation: var(--dur-sweep) var(--ease-in-out) both light-sweep;
+    background-image: var(--light-sweep);
+    background-size: 100% var(--sweep-band);
+    background-repeat: no-repeat;
+  }
+
+  ::view-transition-old(light-sweep),
+  ::view-transition-new(light-sweep) {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* The header is the visitor's anchor: it never moves during a transition */
+  ::view-transition-group(site-header) {
+    animation: none;
+    z-index: 100;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(.page-out),
+    ::view-transition-new(.page-in) {
+      animation-duration: var(--dur-reduced) !important;
+      animation-delay: 0ms !important;
+    }
+
+    ::view-transition-group(light-sweep) {
+      animation: none !important;
+      background: none;
+    }
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes light-sweep {
+  from {
+    background-position: 0 calc(var(--sweep-band) * -1);
+  }
+
+  to {
+    background-position: 0 100vh;
+  }
+}
+
+@layer utilities {
+  .visually-hidden:not(:focus):not(:active) {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+  <defs>
+    <radialGradient id="ground" cx="50%" cy="20%" r="85%">
+      <stop offset="0" stop-color="#3a2219"/>
+      <stop offset="0.45" stop-color="#1d0f0c"/>
+      <stop offset="1" stop-color="#0b0706"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="50%" cy="6%" r="100%">
+      <stop offset="0" stop-color="#e2bb93"/>
+      <stop offset="0.3" stop-color="#ad6d45"/>
+      <stop offset="0.7" stop-color="#4f2217"/>
+      <stop offset="1" stop-color="#1a0b08"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="50%" cy="35%" r="55%">
+      <stop offset="0" stop-color="#1a0d09"/>
+      <stop offset="0.75" stop-color="#160b08" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#160b08" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a141d"/>
+      <stop offset="1" stop-color="#120708"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a120c"/>
+      <stop offset="1" stop-color="#6a3422"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1400" fill="url(#ground)"/>
+  <path d="M100 1400 C 150 1092, 330 994, 500 979.9999999999999 C 670 994, 850 1092, 900 1400 Z" fill="url(#cloth)"/>
+  <path d="M428.6 679.84 L 571.4 679.84 L 593.5 1008 Q 500 1050 406.5 1008 Z" fill="url(#neck)"/>
+  <ellipse cx="500" cy="490.256" rx="272" ry="335.24" fill="url(#hair)"/>
+  <ellipse cx="500" cy="518" rx="170" ry="231.20000000000002" fill="url(#skin)"/>
+  <text x="500" y="1120" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="1.6" fill="#9a8f86">Placeholder image</text>
+  <text x="500" y="1170" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#e9e1d8">Self portrait 4</text>
+</svg>

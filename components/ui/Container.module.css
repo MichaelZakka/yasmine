@@ -1,0 +1,14 @@
+.container {
+  inline-size: 100%;
+  max-inline-size: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wide {
+  max-inline-size: calc(var(--container-wide) + 2 * var(--gutter));
+}
+
+.narrow {
+  max-inline-size: calc(var(--container-narrow) + 2 * var(--gutter));
+}

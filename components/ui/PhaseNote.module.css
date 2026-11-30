@@ -1,0 +1,13 @@
+.note {
+  display: grid;
+  gap: var(--space-3xs);
+  max-inline-size: 40rem;
+  padding: var(--space-m);
+  border: 1px dashed var(--hairline);
+  font-size: var(--text-caption);
+  color: var(--muted);
+}
+
+.heading {
+  color: var(--text);
+}

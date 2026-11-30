@@ -1,0 +1,11 @@
+.direct {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-s);
+  margin-block-start: var(--space-l);
+}
+
+.detail {
+  max-inline-size: 34rem;
+  color: var(--muted);
+}

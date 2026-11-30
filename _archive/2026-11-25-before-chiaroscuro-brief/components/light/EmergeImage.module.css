@@ -1,0 +1,30 @@
+.frame {
+  position: relative;
+}
+
+.image {
+  object-position: var(--fx, 50%) var(--fy, 50%);
+  transition: opacity var(--emerge-duration, 500ms) var(--ease-lamp);
+}
+
+/* Hidden until it fades in. Only with JavaScript: without it, artworks are
+   simply shown. */
+:root[data-js] .frame[data-trigger='view'][data-state='veiled'] .image {
+  opacity: 0;
+}
+
+:root[data-js] .frame[data-trigger='load'] .image {
+  animation: image-fade var(--emerge-duration, 500ms) var(--ease-lamp) var(--emerge-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-js] .frame[data-trigger='view'][data-state='veiled'] .image {
+    opacity: 1;
+  }
+}
+
+@keyframes image-fade {
+  from {
+    opacity: 0;
+  }
+}

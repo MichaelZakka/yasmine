@@ -1,0 +1,114 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: transparent;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+/* A raised surface, flat: no light falls in the menu */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--edge);
+  padding-block-end: max(var(--edge), env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-block-size: var(--header-h);
+}
+
+.name {
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.close {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  margin-inline-end: -0.5rem;
+  padding-inline: 0.5rem;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--text);
+}
+
+.nav {
+  align-self: center;
+  padding-block: var(--space-l);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.link {
+  display: inline-block;
+  padding-block: 0.2em;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+/* The current page: a rust-lit underline, as in the header */
+.link[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--rust-lit);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.meta {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-block-start: var(--space-m);
+  border-block-start: 1px solid var(--hairline-faint);
+}
+
+.email {
+  justify-self: start;
+  font-size: var(--text-body);
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.location {
+  font-size: var(--text-caption);
+  color: var(--muted);
+}
+
+.socials {
+  margin-block-start: var(--space-2xs);
+}

@@ -1,0 +1,198 @@
+import type { Artwork } from '@/lib/types'
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  ARTWORKS
+ *
+ *  One entry per piece. Put each image in public/artworks/ and write its path
+ *  in `image`. Titles are in sentence case: 'Self portrait in red'.
+ *
+ *  discipline:   'painting' | 'stitch' | 'digital' (which wall it hangs on)
+ *  selfPortrait: true = no frame, its own spotlight
+ *  featured:     true = shown on the home page. The first featured self
+ *                portrait opens the page on its own; the rest hang on the
+ *                salon wall.
+ *  hang:         'large' | 'medium' | 'small' (its size on the salon wall)
+ *  process:      sketches, work in progress and process photos, shown only
+ *                on the work's own page
+ *
+ *  Everything below is PLACEHOLDER content: the images are labelled
+ *  placeholders in public/artworks/placeholder/. Replace each entry with one
+ *  of your own works.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+const ABOUT = 'PLACEHOLDER: a few sentences about the work.'
+
+export const artworks: Artwork[] = [
+  {
+    slug: 'self-portrait-1',
+    title: 'Self portrait 1',
+    discipline: 'painting',
+    selfPortrait: true,
+    year: 2026,
+    medium: 'Oil on linen',
+    dimensions: '60 × 80 cm',
+    image: '/artworks/placeholder/self-portrait-1.svg',
+    alt: 'Placeholder image for a self portrait: a head and shoulders in dark red tones, lit from above.',
+    focalPoint: { x: 50, y: 34 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'large',
+    order: 1,
+  },
+  {
+    slug: 'painting-2',
+    title: 'Painting 2',
+    discipline: 'painting',
+    selfPortrait: false,
+    year: 2025,
+    medium: 'Oil on panel',
+    dimensions: '30 × 40 cm',
+    image: '/artworks/placeholder/painting-2.svg',
+    alt: 'Placeholder image for a painting.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'medium',
+    order: 2,
+  },
+  {
+    slug: 'stitch-work-3',
+    title: 'Stitch work 3',
+    discipline: 'stitch',
+    selfPortrait: false,
+    year: 2025,
+    medium: 'Silk thread on linen',
+    dimensions: '25 × 25 cm',
+    image: '/artworks/placeholder/stitch-work-3.svg',
+    alt: 'Placeholder image for a stitch work.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'small',
+    order: 3,
+  },
+  {
+    slug: 'self-portrait-4',
+    title: 'Self portrait 4',
+    discipline: 'painting',
+    selfPortrait: true,
+    year: 2025,
+    medium: 'Oil on canvas',
+    dimensions: '50 × 70 cm',
+    image: '/artworks/placeholder/self-portrait-4.svg',
+    alt: 'Placeholder image for a self portrait: a head and shoulders in dark red tones, lit from above.',
+    focalPoint: { x: 50, y: 34 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'large',
+    order: 4,
+  },
+  {
+    slug: 'digital-work-5',
+    title: 'Digital work 5',
+    discipline: 'digital',
+    selfPortrait: false,
+    year: 2026,
+    medium: 'Digital illustration',
+    dimensions: '3000 × 2000 px',
+    image: '/artworks/placeholder/digital-work-5.svg',
+    alt: 'Placeholder image for a digital work.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'medium',
+    order: 5,
+  },
+  {
+    slug: 'painting-6',
+    title: 'Painting 6',
+    discipline: 'painting',
+    selfPortrait: false,
+    year: 2024,
+    medium: 'Oil on linen',
+    dimensions: '80 × 60 cm',
+    image: '/artworks/placeholder/painting-6.svg',
+    alt: 'Placeholder image for a painting.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'medium',
+    order: 6,
+  },
+  {
+    slug: 'stitch-work-7',
+    title: 'Stitch work 7',
+    discipline: 'stitch',
+    selfPortrait: false,
+    year: 2026,
+    medium: 'Cotton thread on linen',
+    dimensions: '20 × 30 cm',
+    image: '/artworks/placeholder/stitch-work-7.svg',
+    alt: 'Placeholder image for a stitch work.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'small',
+    order: 7,
+  },
+  {
+    slug: 'digital-work-8',
+    title: 'Digital work 8',
+    discipline: 'digital',
+    selfPortrait: false,
+    year: 2025,
+    medium: 'Poster design',
+    dimensions: '50 × 70 cm',
+    image: '/artworks/placeholder/digital-work-8.svg',
+    alt: 'Placeholder image for a digital work.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'small',
+    order: 8,
+  },
+  {
+    slug: 'stitch-work-9',
+    title: 'Stitch work 9',
+    discipline: 'stitch',
+    selfPortrait: false,
+    year: 2024,
+    medium: 'Wool thread on linen',
+    dimensions: '40 × 50 cm',
+    image: '/artworks/placeholder/stitch-work-9.svg',
+    alt: 'Placeholder image for a stitch work.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: true,
+    hang: 'medium',
+    order: 9,
+  },
+  {
+    slug: 'painting-10',
+    title: 'Painting 10',
+    discipline: 'painting',
+    selfPortrait: false,
+    year: 2024,
+    medium: 'Oil on paper',
+    dimensions: '21 × 30 cm',
+    image: '/artworks/placeholder/painting-10.svg',
+    alt: 'Placeholder image for a painting.',
+    focalPoint: { x: 50, y: 50 },
+    description: ABOUT,
+    process: [],
+    featured: false,
+    hang: 'small',
+    order: 10,
+  },
+]
