@@ -4,8 +4,8 @@ import { m, useReducedMotion, type Variants } from 'motion/react'
 import Link from 'next/link'
 import { createContext, use, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
-import { LitText } from '@/components/light/LitText'
-import { SocialLinks } from '@/components/ui/SocialLinks'
+import { MenuIcon, SocialIcon } from '@/components/ui/icons'
+import { site as siteContent } from '@/content/site'
 import { pauseScroll, resumeScroll } from '@/lib/smooth-scroll'
 import type { NavItem, SiteConfig } from '@/lib/types'
 
@@ -27,6 +27,12 @@ function useSiteMenu() {
   if (!value) throw new Error('MenuButton must be rendered inside <SiteMenuProvider>')
   return value
 }
+
+const TAGLINE = siteContent.hero.tagline
+  .join(' ')
+  .replace(/,?\s+and\s+/, ', ')
+  .split(/,\s*/)
+  .join(' · ')
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 const EASE_IN = [0.55, 0, 0.75, 0.2] as const
@@ -134,10 +140,13 @@ export function SiteMenuProvider({
           onAnimationComplete={handleAnimationComplete}
         >
           <div className={styles.bar}>
-            <Link href="/" className={styles.name} onNavigate={closeMenu}>
-              <LitText>{site.name}</LitText>
-              <span className="visually-hidden">, home</span>
-            </Link>
+            <div className={styles.identity}>
+              <Link href="/" className={styles.name} onNavigate={closeMenu}>
+                {site.name}
+                <span className="visually-hidden">, home</span>
+              </Link>
+              <p className={styles.tagline}>{TAGLINE}</p>
+            </div>
             <button ref={closeButtonRef} type="button" className={styles.close} onClick={closeMenu}>
               Close
             </button>
@@ -168,7 +177,24 @@ export function SiteMenuProvider({
               {site.email}
             </a>
             <p className={styles.location}>{site.location}</p>
-            <SocialLinks socials={site.socials} className={styles.socials} />
+            {site.socials.length > 0 ? (
+              <ul role="list" className={styles.socials}>
+                {site.socials.map((social) => (
+                  <li key={`${social.platform}-${social.url}`}>
+                    <a
+                      className={styles.socialLink}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer me"
+                      aria-label={`${social.label} (opens in a new tab)`}
+                      title={social.label}
+                    >
+                      <SocialIcon platform={social.platform} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </m.div>
       </dialog>
@@ -176,7 +202,7 @@ export function SiteMenuProvider({
   )
 }
 
-/** A "Menu" text button that opens the full-screen menu. */
+/** A menu-icon button that opens the full-screen menu. */
 export function MenuButton({ className }: { className?: string }) {
   const { open, isOpen, dialogId } = useSiteMenu()
   return (
@@ -186,9 +212,10 @@ export function MenuButton({ className }: { className?: string }) {
       aria-haspopup="dialog"
       aria-expanded={isOpen}
       aria-controls={dialogId}
+      aria-label="Menu"
       onClick={(event) => open(event.currentTarget)}
     >
-      Menu
+      <MenuIcon size={22} />
     </button>
   )
 }

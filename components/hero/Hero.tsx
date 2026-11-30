@@ -1,8 +1,5 @@
-import Link from 'next/link'
 
-import { MenuButton } from '@/components/layout/SiteMenu'
 import { Spotlight } from '@/components/light/Spotlight'
-import { mainNav } from '@/content/navigation'
 import { site } from '@/content/site'
 import { readInlineSvg } from '@/lib/assets'
 import { cn } from '@/lib/cn'
@@ -46,41 +43,19 @@ const SIGNATURE_SVG = readInlineSvg(hero.signature.svg)
  * above. All the type is flat white.
  */
 export function Hero() {
-  const [firstName, ...otherNames] = site.name.split(' ')
-
   const style: CSSVars = {
     '--word-em': emWidth(hero.word),
-    '--nav-count': mainNav.length,
     '--kashida-length': `${hero.arabic.kashidaLength ?? 46}vw`,
   }
 
   return (
     <HeroStage className={styles.hero} style={style} labelledBy="hero-name">
-      {/* ── The top bar: name, tagline, navigation ─────────────────────── */}
-      <div className={styles.topBar} data-hero-topbar="">
-        <div className={styles.identity}>
-          <h1 id="hero-name" className={styles.name}>
-            {firstName}
-            <br />
-            {otherNames.join(' ')}
-          </h1>
-          <span className={styles.divider} aria-hidden="true" />
-          <p className={styles.tagline}>
-            <span>{hero.tagline[0]}</span> <span>{hero.tagline[1]}</span>
-          </p>
-        </div>
-        <nav aria-label="Main" className={styles.nav}>
-          <ul role="list" className={styles.navList}>
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={styles.navLink}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <MenuButton className={styles.menuButton} />
+      {/* The site header (always on screen) carries the name and navigation;
+          the heading stays for screen readers, and this row keeps room for it. */}
+      <div className={styles.topBar}>
+        <h1 id="hero-name" className="visually-hidden">
+          {site.name}
+        </h1>
       </div>
 
       {/* ── The words, under the lamp ──────────────────────────────────── */}

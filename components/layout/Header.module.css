@@ -1,5 +1,5 @@
-/* Flat and in shadow: the header is a raised surface only once the page
-   scrolls. It sits above the vignette, so the links are never dimmed. */
+/* Always visible. It sits above the vignette, so the links are never
+   dimmed; once the page scrolls, the content behind it is blurred. */
 .header {
   position: fixed;
   inset: 0 0 auto;
@@ -7,62 +7,119 @@
   transition:
     transform var(--dur-ui) var(--ease-light),
     background-color var(--dur-ui) ease-out,
-    box-shadow var(--dur-ui) ease-out;
+    backdrop-filter var(--dur-ui) ease-out;
 }
 
 .header[data-scrolled='true'] {
-  background-color: var(--surface);
-  box-shadow: 0 1px 0 var(--hairline-faint);
+  background-color: color-mix(in srgb, var(--void) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-/* Slips away while scrolling down; keyboard focus always brings it back */
-.header[data-hidden='true']:not(:focus-within) {
-  transform: translateY(-100%);
-}
-
-/* Home: the hero's own top bar is showing, so the header steps aside */
-.header[data-suppressed='true'] {
-  transform: translateY(-100%);
-  visibility: hidden;
-  transition:
-    transform var(--dur-ui) var(--ease-light),
-    visibility 0s linear var(--dur-ui);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header[data-hidden='true']:not(:focus-within) {
-    transform: none;
-  }
-
-  .header[data-suppressed='true'] {
-    transform: none;
-    opacity: 0;
-  }
-}
-
+/* Mirrors the hero's top bar (Hero.module.css) exactly */
 .inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-m);
-  min-block-size: var(--header-h);
-  padding-inline: var(--edge);
+  gap: var(--edge);
+  padding: calc(var(--edge) * 0.45) var(--edge);
 }
 
-/* The wordmark: the name, lit */
+.identity {
+  margin-inline-end: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+/* The name on one line */
 .name {
-  font-size: var(--text-body);
+  font-size: var(--text-identity);
   font-weight: var(--weight-regular);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--text);
   text-decoration: none;
+  white-space: nowrap;
+  text-box: trim-start cap alphabetic;
+}
+
+/* The tagline beneath it: small capitals, quieter */
+.tagline {
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--muted);
 }
 
 .nav {
+  display: block;
+}
+
+/* Links in the dark: numbered, dim, and each one lit as it is reached */
+.navList {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+}
+
+.navLink {
+  display: inline-flex;
+  padding-block: 0.4em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--muted);
+  transition:
+    color var(--dur-quick) ease-out,
+    text-shadow var(--dur-quick) ease-out;
+}
+
+.navLink:hover,
+.navLink:focus-visible,
+.navLink[aria-current='page'] {
+  color: var(--text);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+/* Profiles elsewhere: small icons after a hairline, lit on hover */
+.socials {
   display: none;
+  align-items: center;
+  gap: 0.9rem;
+  padding-inline-start: clamp(1.25rem, 2.6vw, 2.75rem);
+  border-inline-start: 1px solid var(--hairline-strong);
+}
+
+.socials > li {
+  display: flex;
+}
+
+.socialLink {
+  display: inline-flex;
+  color: var(--muted);
+  transition: color var(--dur-quick) ease-out;
+}
+
+.socialLink svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  color: var(--text);
+}
+
+@media (min-width: 768px) {
+  .socials {
+    display: flex;
+  }
 }
 
 .menuButton {
+  display: none;
   min-block-size: 2.75rem;
   min-inline-size: 2.75rem;
   margin-inline-end: -0.5rem;
@@ -72,53 +129,20 @@
   color: var(--text);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 768px) and (max-width: 1023px) {
+  .navList {
+    gap: calc(var(--edge) * 0.6);
+  }
+}
+
+@media (max-width: 767px) {
   .nav {
-    display: block;
+    display: none;
   }
 
   .menuButton {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-}
-
-/* ── Navigation ─────────────────────────────────────────────────────────── */
-.navList {
-  display: flex;
-  gap: clamp(1.25rem, 2.6vw, 2.75rem);
-}
-
-.navLink {
-  position: relative;
-  display: inline-block;
-  padding-block: 0.45em;
-  font-size: var(--text-label);
-  letter-spacing: var(--tracking-label);
-  line-height: 1.5;
-  text-decoration: none;
-  color: var(--muted);
-  transition: color var(--dur-quick) ease-out;
-}
-
-/* The one line of colour in the header: under the hovered link and the
-   current page */
-.navLink::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0.2em;
-  block-size: 1px;
-  background: var(--rust-lit);
-  opacity: 0;
-  transition: opacity var(--dur-quick) ease-out;
-}
-
-.navLink:hover,
-.navLink[aria-current='page'] {
-  color: var(--text);
-}
-
-.navLink:hover::after,
-.navLink:focus-visible::after,
-.navLink[aria-current='page']::after {
-  opacity: 1;
 }

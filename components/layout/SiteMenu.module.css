@@ -17,7 +17,7 @@
   background: transparent;
 }
 
-/* A raised surface, flat: no light falls in the menu */
+/* The header's look: the dark room, blurred behind glass */
 .panel {
   position: absolute;
   inset: 0;
@@ -27,7 +27,9 @@
   overscroll-behavior: contain;
   padding-inline: var(--edge);
   padding-block-end: max(var(--edge), env(safe-area-inset-bottom));
-  background: var(--surface);
+  background-color: color-mix(in srgb, var(--void) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
 
 .bar {
@@ -35,15 +37,33 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-m);
-  min-block-size: var(--header-h);
+  padding-block: calc(var(--edge) * 0.45);
+}
+
+/* Name and tagline, exactly as in the header */
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
 }
 
 .name {
-  font-size: var(--text-body);
+  font-size: var(--text-identity);
   font-weight: var(--weight-regular);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--text);
   text-decoration: none;
+  white-space: nowrap;
+  text-box: trim-start cap alphabetic;
+}
+
+.tagline {
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--muted);
 }
 
 .close {
@@ -74,19 +94,18 @@
   line-height: var(--leading-heading);
   letter-spacing: var(--tracking-heading);
   text-decoration: none;
-  color: var(--text);
+  color: var(--muted);
+  transition:
+    color var(--dur-quick) ease-out,
+    text-shadow var(--dur-quick) ease-out;
 }
 
-.link:hover {
-  color: var(--text);
-}
-
-/* The current page: a rust-lit underline, as in the header */
+/* Dim in the dark; lit with a soft glow, as in the header */
+.link:hover,
+.link:focus-visible,
 .link[aria-current='page'] {
-  text-decoration: underline;
-  text-decoration-color: var(--rust-lit);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
+  color: var(--text);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--text) 35%, transparent);
 }
 
 .meta {
@@ -110,5 +129,30 @@
 }
 
 .socials {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
   margin-block-start: var(--space-2xs);
+}
+
+.socials > li {
+  display: flex;
+}
+
+.socialLink {
+  display: inline-flex;
+  padding: 0.35rem;
+  margin: -0.35rem;
+  color: var(--muted);
+  transition: color var(--dur-quick) ease-out;
+}
+
+.socialLink svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  color: var(--text);
 }
